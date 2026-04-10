@@ -1,0 +1,417 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0c0c0c;--paper:#faf8f4;--mid:#f0ece3;
+  --gold:#c9972c;--gold2:#e8b84b;
+  --muted:#6b6560;--border:#e0d9ce;
+  --white:#ffffff;
+}
+body.dark{
+  --ink:#f0ece3;--paper:#0e0d0b;--mid:#181610;
+  --gold:#e8b84b;--gold2:#f5cc6a;
+  --muted:#9e9890;--border:#2a2720;--white:#1a1814;
+}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);transition:background .4s,color .4s}
+
+/* ── NAV ── */
+.nav{background:var(--ink);padding:0 28px;display:flex;align-items:center;height:54px;gap:24px}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--paper);line-height:1}
+.nav-logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:4px;flex:1}
+.nav-links a{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);padding:6px 10px;border-radius:3px;text-decoration:none;transition:.2s}
+.nav-links a:hover,.nav-links a.on{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.nav-search{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:5px 12px;font-size:12px;color:var(--paper);outline:none;width:140px;font-family:'Inter',sans-serif;transition:.3s}
+.nav-search::placeholder{color:rgba(255,255,255,.3)}
+.nav-search:focus{border-color:var(--gold);width:180px}
+.theme-btn{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,.6);cursor:pointer;transition:.2s;text-transform:uppercase}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── STRIP ── */
+.strip{background:var(--gold);padding:7px 28px;display:flex;align-items:center;gap:16px}
+.strip-label{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;color:var(--ink);white-space:nowrap}
+.strip-divider{width:1px;height:14px;background:rgba(0,0,0,.25)}
+.strip-scroll{overflow:hidden;flex:1}
+.strip-inner{display:flex;gap:48px;animation:ticker 22s linear infinite;white-space:nowrap}
+.strip-inner span{font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--ink);opacity:.85}
+.strip-inner span::before{content:"◆  ";font-size:8px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:520px;background:
+  linear-gradient(to right, rgba(10,8,5,.92) 40%, rgba(10,8,5,.5) 100%),
+  url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1400&q=80') center/cover no-repeat;
+  display:flex;align-items:center;padding:60px 28px}
+.hero-inner{max-width:600px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px}
+.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-eyebrow span{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:.95;letter-spacing:2px;color:#fff;margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-sub{font-size:15px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.65);max-width:440px;margin-bottom:32px;font-family:'DM Serif Display',serif;font-style:italic}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#0c0c0c;padding:12px 26px;border:none;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;border-radius:2px}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.8);padding:12px 26px;border:1px solid rgba(255,255,255,.25);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;border-radius:2px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:flex;gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stat .num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);letter-spacing:1px}
+.hero-stat .lbl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:2px}
+
+/* ── LAYOUT ── */
+.wrapper{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ── SECTION HEAD ── */
+.sec-head{display:flex;align-items:baseline;gap:16px;margin:48px 0 24px}
+.sec-head h2{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--ink)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,151,44,.1);padding:4px 10px;border-radius:2px}
+
+/* ── SPORT TABS ── */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.tab{padding:7px 16px;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--border);cursor:pointer;color:var(--muted);background:transparent;transition:.2s;font-family:'Inter',sans-serif}
+.tab:hover,.tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ── EDITORIAL GRID ── */
+.ed-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1px}
+.ed-card{background:var(--paper);padding:24px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.ed-card:hover{background:var(--mid)}
+.ed-card.big{grid-row:1/3;grid-column:1/2;padding:0;background:#000;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.ed-card.big .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&q=70') center/cover;opacity:.55;transition:.3s}
+.ed-card.big:hover .bg{opacity:.45;transform:scale(1.03)}
+.ed-card.big .body{position:relative;padding:24px}
+.card-sport{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.ed-card.big .card-sport{color:var(--gold)}
+.ed-card.big h3{font-family:'DM Serif Display',serif;font-size:28px;line-height:1.2;color:#fff;margin-bottom:10px}
+.ed-card.big p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;font-weight:300;margin-bottom:14px}
+.ed-card:not(.big) h3{font-family:'DM Serif Display',serif;font-size:19px;line-height:1.25;color:var(--ink);margin-bottom:8px}
+.ed-card:not(.big) p{font-size:12px;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:12px}
+.card-meta{display:flex;align-items:center;gap:10px}
+.avatar{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#0c0c0c;flex-shrink:0}
+.card-meta span{font-size:11px;color:var(--muted)}
+.card-meta .sep{opacity:.4}
+.arrow-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-top:14px;transition:.2s}
+.arrow-link:hover{gap:10px}
+
+/* ── SIDEBAR GRID ── */
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:32px;margin-bottom:48px}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+
+/* ── SMALL CARDS ── */
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sm-card{background:var(--white);border:1px solid var(--border);border-radius:3px;overflow:hidden;cursor:pointer;transition:.2s}
+.sm-card:hover{border-color:var(--gold)}
+.sm-thumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);position:relative;overflow:hidden}
+.t-cricket{background:url('https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=400&q=60') center/cover}
+.t-football{background:url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400&q=60') center/cover}
+.t-tennis{background:url('https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&q=60') center/cover}
+.t-f1{background:url('https://images.unsplash.com/photo-1541447271487-09612b3f49f7?w=400&q=60') center/cover}
+.sm-thumb::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.sm-thumb span{position:relative;z-index:1}
+.sm-body{padding:12px}
+.sm-body .card-sport{margin-bottom:6px}
+.sm-body h4{font-family:'DM Serif Display',serif;font-size:15px;line-height:1.3;color:var(--ink)}
+.sm-body .card-meta{margin-top:8px}
+
+/* ── SIDEBAR ── */
+.sidebar{}
+.live-box{background:var(--ink);border-radius:3px;padding:20px;margin-bottom:20px}
+.live-box-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.live-blink{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.live-box-head span{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--paper)}
+.score-row{border-top:1px solid rgba(255,255,255,.08);padding:12px 0;display:grid;grid-template-columns:1fr auto}
+.score-row:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+.score-match{font-size:13px;color:rgba(255,255,255,.75);font-weight:400}
+.score-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:1px}
+.score-sub{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.5px;margin-top:1px}
+
+.trend-box{background:var(--white);border:1px solid var(--border);border-radius:3px;padding:20px}
+.trend-box-head{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--ink);margin-bottom:14px}
+.trend-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.trend-item:last-child{border:none;padding-bottom:0}
+.trend-item:hover .trend-title{color:var(--gold)}
+.trend-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--border);line-height:1;min-width:22px}
+.trend-title{font-size:13px;font-weight:500;line-height:1.4;color:var(--ink);transition:.2s}
+.trend-sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* ── FULL-BG BAND ── */
+.band{position:relative;min-height:280px;background:
+  linear-gradient(to bottom, rgba(12,10,7,.7) 0%, rgba(12,10,7,.85) 100%),
+  url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1400&q=70') center/cover fixed;
+  display:flex;align-items:center;padding:56px 28px;margin-bottom:48px}
+.band-inner{max-width:600px;margin:0 auto;text-align:center}
+.band-inner h2{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:3px;color:#fff;line-height:1;margin-bottom:12px}
+.band-inner p{font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:24px}
+
+/* ── CONTACT ── */
+.contact-wrap{background:var(--white);border:1px solid var(--border);border-radius:3px;padding:36px;margin-bottom:48px}
+.contact-wrap h2{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--ink);margin-bottom:6px}
+.contact-wrap .sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:15px;color:var(--muted);margin-bottom:28px}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:520px){.form-2col{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fg label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg textarea,.fg select{background:var(--paper);border:1px solid var(--border);border-radius:2px;padding:11px 14px;font-size:14px;color:var(--ink);font-family:'Inter',sans-serif;outline:none;transition:.25s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold)}
+.fg textarea{min-height:110px;resize:vertical}
+.fg select option{background:var(--paper)}
+.submit{background:var(--ink);color:var(--paper);border:none;padding:13px 32px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:.2s;font-family:'Inter',sans-serif}
+.submit:hover{background:var(--gold);color:#0c0c0c}
+.ok{display:none;margin-top:14px;padding:12px 16px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);border-radius:2px;font-size:13px;font-weight:600;color:#22c55e}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:40px 28px 24px}
+.foot-inner{max-width:1160px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+@media(max-width:640px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--paper);margin-bottom:10px}
+.foot-logo em{color:var(--gold);font-style:normal}
+.foot-about{font-size:13px;color:rgba(255,255,255,.35);line-height:1.7;font-weight:300}
+.foot-col h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col ul li a{font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:.2s}
+.foot-col ul li a:hover{color:var(--gold)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.25)}
+.socials{display:flex;gap:8px}
+.soc{width:30px;height:30px;border-radius:2px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);cursor:pointer;transition:.2s}
+.soc:hover{background:var(--gold);color:#0c0c0c;border-color:var(--gold)}
+
+/* ── ANIM ── */
+.reveal{opacity:0;transform:translateY(20px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.reveal:nth-child(1){animation-delay:.06s}
+.reveal:nth-child(2){animation-delay:.12s}
+.reveal:nth-child(3){animation-delay:.18s}
+.reveal:nth-child(4){animation-delay:.24s}
+</style>
+
+<nav class="nav">
+  <div class="nav-logo">Sports<em>Buzz</em></div>
+  <div class="nav-links">
+    <a href="#" class="on">Home</a>
+    <a href="#">Cricket</a>
+    <a href="#">Football</a>
+    <a href="#">Tennis</a>
+    <a href="#">Basketball</a>
+    <a href="#">F1</a>
+  </div>
+  <div class="nav-right">
+    <input class="nav-search" placeholder="Search..." type="text"/>
+    <button class="theme-btn" id="thbtn" onclick="toggleTheme()">Day</button>
+  </div>
+</nav>
+
+<div class="strip">
+  <span class="strip-label">Breaking</span>
+  <div class="strip-divider"></div>
+  <div class="strip-scroll">
+    <div class="strip-inner">
+      <span>India clinches World Cup in last-ball thriller at Ahmedabad</span>
+      <span>Djokovic reaches record 25th Grand Slam at Wimbledon</span>
+      <span>Verstappen breaks Silverstone lap record in qualifying</span>
+      <span>LeBron James announces final season farewell tour</span>
+      <span>Man City vs Arsenal — Premier League title decider this Sunday</span>
+      <span>India clinches World Cup in last-ball thriller at Ahmedabad</span>
+      <span>Djokovic reaches record 25th Grand Slam at Wimbledon</span>
+      <span>Verstappen breaks Silverstone lap record in qualifying</span>
+      <span>LeBron James announces final season farewell tour</span>
+      <span>Man City vs Arsenal — Premier League title decider this Sunday</span>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><div class="dot"></div><span>Live Coverage</span></div>
+    <h1>The Game<em>Never Sleeps.</em></h1>
+    <p class="hero-sub">Breaking stories, live scores and expert analysis from every corner of the sporting world.</p>
+    <div class="hero-actions">
+      <button class="btn-gold">Read Top Stories</button>
+      <button class="btn-ghost">Watch Highlights</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">240+</div><div class="lbl">Daily Stories</div></div>
+      <div class="hero-stat"><div class="num">18</div><div class="lbl">Sports Covered</div></div>
+      <div class="hero-stat"><div class="num">4.2M</div><div class="lbl">Monthly Readers</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+  <div class="sec-head"><h2>Top Stories</h2><div class="sec-line"></div><span class="sec-tag">Editor's Pick</span></div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="setTab(this)">All</button>
+    <button class="tab" onclick="setTab(this)">Cricket</button>
+    <button class="tab" onclick="setTab(this)">Football</button>
+    <button class="tab" onclick="setTab(this)">Tennis</button>
+    <button class="tab" onclick="setTab(this)">Basketball</button>
+    <button class="tab" onclick="setTab(this)">Formula 1</button>
+  </div>
+
+  <div class="ed-grid">
+    <div class="ed-card big">
+      <div class="bg"></div>
+      <div class="body">
+        <div class="card-sport">Cricket · World Cup Final</div>
+        <h3>India's Miracle Chase — A Night Ahmedabad Will Never Forget</h3>
+        <p>Rohit Sharma's unbeaten 98 guided India to 320 off the final delivery in what commentators are calling the greatest ODI ever played.</p>
+        <div class="card-meta"><div class="avatar">RS</div><span>Rahul Sharma</span><span class="sep">·</span><span>2h ago</span></div>
+        <div class="arrow-link">Read Full Story →</div>
+      </div>
+    </div>
+    <div class="ed-card reveal">
+      <div class="card-sport">Football</div>
+      <h3>Man City Clinch Treble After Chelsea Capitulation at the Etihad</h3>
+      <p>A Haaland hat-trick sealed a dominant 4–1 victory and Manchester City's place in history.</p>
+      <div class="card-meta"><div class="avatar">MK</div><span>Mark Keller</span><span class="sep">·</span><span>4h ago</span></div>
+    </div>
+    <div class="ed-card reveal">
+      <div class="card-sport">Formula 1</div>
+      <h3>Verstappen's Perfect Lap Silences Every Critic at Silverstone</h3>
+      <p>The Dutchman clocked a lap 0.8s clear of the field in a performance that defied explanation.</p>
+      <div class="card-meta"><div class="avatar">TP</div><span>Tom Pierce</span><span class="sep">·</span><span>6h ago</span></div>
+    </div>
+    <div class="ed-card reveal">
+      <div class="card-sport">Tennis</div>
+      <h3>Alcaraz vs Djokovic — A Wimbledon Final for the Ages</h3>
+      <p>Five sets, four hours, and a standing ovation. Centre Court witnessed a generational passing of the torch.</p>
+      <div class="card-meta"><div class="avatar">AJ</div><span>Amy Jones</span><span class="sep">·</span><span>1d ago</span></div>
+    </div>
+    <div class="ed-card reveal">
+      <div class="card-sport">Basketball</div>
+      <h3>LeBron's Farewell Tour Begins — 82 Cities, One Last Dance</h3>
+      <p>The King announced a cross-country farewell tour kicking off in Cleveland, where it all began.</p>
+      <div class="card-meta"><div class="avatar">NW</div><span>Nina Walsh</span><span class="sep">·</span><span>1d ago</span></div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:40px">
+    <div>
+      <div class="sec-head"><h2>Latest</h2><div class="sec-line"></div></div>
+      <div class="sm-grid">
+        <div class="sm-card reveal">
+          <div class="sm-thumb t-cricket"><span>Cricket</span></div>
+          <div class="sm-body">
+            <div class="card-sport">Cricket</div>
+            <h4>Bumrah Named ICC Player of the Year for Third Time</h4>
+            <div class="card-meta"><span>6h ago</span><span class="sep">·</span><span>3 min</span></div>
+          </div>
+        </div>
+        <div class="sm-card reveal">
+          <div class="sm-thumb t-football"><span>Football</span></div>
+          <div class="sm-body">
+            <div class="card-sport">Football</div>
+            <h4>Messi Breaks La Liga All-Time Goals Record at 37</h4>
+            <div class="card-meta"><span>8h ago</span><span class="sep">·</span><span>4 min</span></div>
+          </div>
+        </div>
+        <div class="sm-card reveal">
+          <div class="sm-thumb t-tennis"><span>Tennis</span></div>
+          <div class="sm-body">
+            <div class="card-sport">Tennis</div>
+            <h4>Swiatek Dominates Clay Season With 7th French Open</h4>
+            <div class="card-meta"><span>10h ago</span><span class="sep">·</span><span>3 min</span></div>
+          </div>
+        </div>
+        <div class="sm-card reveal">
+          <div class="sm-thumb t-f1"><span>F1</span></div>
+          <div class="sm-body">
+            <div class="card-sport">Formula 1</div>
+            <h4>Hamilton's Ferrari Era Begins With Shock Pole in Monaco</h4>
+            <div class="card-meta"><span>12h ago</span><span class="sep">·</span><span>5 min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="live-box">
+        <div class="live-box-head"><div class="live-blink"></div><span>Live Scores</span></div>
+        <div class="score-row">
+          <div><div class="score-match">India vs Australia</div><div class="score-sub">ODI · 44.3 overs</div></div>
+          <div><div class="score-val">287/4</div></div>
+        </div>
+        <div class="score-row">
+          <div><div class="score-match">Man City vs Chelsea</div><div class="score-sub">EPL · 71'</div></div>
+          <div><div class="score-val">3 – 1</div></div>
+        </div>
+        <div class="score-row">
+          <div><div class="score-match">Djokovic vs Alcaraz</div><div class="score-sub">Wimbledon · Set 3</div></div>
+          <div><div class="score-val">6–4 4–6</div></div>
+        </div>
+      </div>
+      <div class="trend-box">
+        <div class="trend-box-head">Trending Now</div>
+        <div class="trend-item"><div class="trend-n">01</div><div><div class="trend-title">Kohli returns to T20I squad after two years</div><div class="trend-sub">Cricket · 14k reads</div></div></div>
+        <div class="trend-item"><div class="trend-n">02</div><div><div class="trend-title">Neymar signs shock return to Barcelona</div><div class="trend-sub">Football · 11k reads</div></div></div>
+        <div class="trend-item"><div class="trend-n">03</div><div><div class="trend-title">Neeraj Chopra defends World Athletics title</div><div class="trend-sub">Athletics · 8k reads</div></div></div>
+        <div class="trend-item"><div class="trend-n">04</div><div><div class="trend-title">Schumacher record beaten — Verstappen 8th WDC</div><div class="trend-sub">Formula 1 · 6k reads</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="band-inner">
+    <h2>Never Miss a Moment</h2>
+    <p>From the first whistle to the final buzzer — live, unfiltered, unmissable sports journalism delivered every hour.</p>
+    <button class="btn-gold">Subscribe to Updates</button>
+  </div>
+</div>
+
+<div class="wrapper">
+  <div class="contact-wrap">
+    <h2>Get in Touch</h2>
+    <p class="sub">Story tips, press enquiries or just want to say hello? We're all ears.</p>
+    <div class="form-2col">
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="Priya Sharma" id="fn"/></div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="you@email.com" id="fe"/></div>
+    </div>
+    <div class="fg"><label>Topic</label>
+      <select id="ft"><option value="">Select a topic...</option><option>Story Tip</option><option>Partnership</option><option>Feedback</option><option>Other</option></select>
+    </div>
+    <div class="fg"><label>Message</label><textarea id="fm" placeholder="What's on your mind..."></textarea></div>
+    <button class="submit" onclick="doForm()">Send Message</button>
+    <div class="ok" id="ok">Message received — we'll reply within 24 hours.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Sports<em>Buzz</em></div>
+        <p class="foot-about">Your definitive source for live scores, breaking sports stories, and expert commentary — from pitch to podium.</p>
+      </div>
+      <div class="foot-col"><h4>Sports</h4><ul><li><a href="#">Cricket</a></li><li><a href="#">Football</a></li><li><a href="#">Tennis</a></li><li><a href="#">Basketball</a></li><li><a href="#">Formula 1</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Advertise</a></li><li><a href="#">Press Kit</a></li></ul></div>
+      <div class="foot-col"><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 SportsBuzz. All rights reserved.</span>
+      <div class="socials"><div class="soc">X</div><div class="soc">in</div><div class="soc">IG</div><div class="soc">YT</div></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  document.getElementById('thbtn').textContent=document.body.classList.contains('dark')?'Night':'Day';
+}
+function setTab(el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on')}
+function doForm(){
+  if(!document.getElementById('fn').value.trim()||!document.getElementById('fe').value.trim()||!document.getElementById('fm').value.trim()){alert('Please fill in all required fields.');return;}
+  ['fn','fe','fm'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ft').value='';
+  const ok=document.getElementById('ok');ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',5000);
+}
+</script>
